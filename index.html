@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strona naukowa Agnieszki M. Zbrzezny</title>
+<meta name="claude:search" content="Academic homepage of Agnieszka M. Zbrzezny, a computer scientist working on formal verification and bounded model checking. The start view has a desk photo banner, a portrait, a large headline and three link tiles; separate views cover about, research, a searchable publication list, teaching, conferences and contact, switchable between Polish and English. White and navy with an AMZ monogram logo. All content lives in one editable data block. Also called a personal research website, academic profile or online CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a desk-photo cover with the portrait stepping out of it on the start view;
+   inner views open with the same photo under a navy veil. White page, navy ink, one green accent taken from the photo. */
+:root{
+  --bg:#FFFFFF; --ink:#131B2B; --muted:#5A6272; --line:#E2E5EA; --panel:#F4F6F9; --accent:#1C6B52;
+  --navy:#16243B; --mint:#8FDDB8;
+  --btn-bg:#16243B; --btn-ink:#FFFFFF; --logo-bg:#16243B;
+  --font:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1319; --ink:#EEF1F5; --muted:#9EA7B5; --line:#273041; --panel:#171D27; --accent:#7AD3AC;
+    --btn-bg:#EEF1F5; --btn-ink:#0F1319; --logo-bg:#22365A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1319; --ink:#EEF1F5; --muted:#9EA7B5; --line:#273041; --panel:#171D27; --accent:#7AD3AC;
+  --btn-bg:#EEF1F5; --btn-ink:#0F1319; --logo-bg:#22365A; color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--font);-webkit-text-size-adjust:100%;display:flex;flex-direction:column}
+main{flex:1 0 auto}
+[hidden]{display:none!important}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;text-wrap:balance;margin:0}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1.5rem;width:100%}
+
+/* header */
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:.75rem 1.75rem;flex-wrap:wrap;padding-top:1rem;padding-bottom:1rem}
+.brand{display:flex;align-items:center;gap:.9rem;text-decoration:none;color:var(--ink);margin-right:auto}
+.brand svg{width:3.6rem;height:3.6rem;flex:none;display:block}
+.lg-line{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.lg-ink{fill:var(--ink)}
+.lg-node{fill:var(--bg);stroke:var(--ink);stroke-width:1.9}
+.lg-acc{fill:var(--accent)}
+.brand b{font-weight:700;font-size:1.1rem;letter-spacing:-.01em}
+.top nav{display:flex;gap:.3rem 1.35rem;flex-wrap:wrap}
+.top nav a{color:var(--ink);text-decoration:none;font-size:.98rem;font-weight:500;padding:.25rem 0;border-bottom:2px solid transparent}
+.top nav a:hover{border-bottom-color:var(--line)}
+.top nav a[aria-current="page"]{border-bottom-color:var(--accent)}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none}
+.lang button{font:600 .8rem var(--font);padding:.35rem .6rem;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--btn-bg);color:var(--btn-ink)}
+
+/* start view */
+.cover{height:clamp(10rem,25vw,21rem);background:var(--panel);overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:30% 62%;display:block}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:3.5rem;align-items:start;padding-top:2.75rem;padding-bottom:3.5rem}
+.hero h1{font-size:clamp(2.3rem,5.2vw,3.9rem);line-height:1.08;letter-spacing:-.03em}
+.lead{font-size:clamp(1.1rem,1.9vw,1.3rem);line-height:1.55;margin-top:1.5rem;max-width:36rem}
+.sub{color:var(--muted);margin-top:1rem;max-width:36rem;font-size:1rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.9rem}
+.btn{background:var(--btn-bg);color:var(--btn-ink);border:1.5px solid var(--btn-bg);text-decoration:none;font-weight:600;font-size:1rem;padding:.8rem 1.5rem;border-radius:10px;transition:transform .15s,opacity .15s}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn:hover{transform:translateY(-1px);opacity:.9}
+.quick{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:1.6rem;font-size:.95rem}
+.portrait{aspect-ratio:4/5;width:100%;max-width:23rem;justify-self:end;border-radius:16px;background:var(--panel);overflow:hidden;display:grid;place-items:center;
+  border:6px solid var(--bg);box-shadow:0 24px 48px -24px rgba(19,27,43,.45);margin-top:calc(-1 * clamp(5.5rem,13vw,10.5rem));
+  font-weight:700;font-size:clamp(3.5rem,9vw,6rem);color:var(--muted)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.no-cover .cover{display:none}
+.no-cover .portrait{margin-top:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.25rem;padding-bottom:4.5rem}
+.tile{display:grid;gap:.4rem;align-content:start;padding:1.35rem 1.4rem 1.5rem;border:1px solid var(--line);border-radius:14px;background:var(--panel);
+  color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-2px);border-color:var(--accent)}
+.tile h2{font-size:1.15rem;display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.tile h2 span{color:var(--accent);font-weight:500}
+.tile p{color:var(--muted);font-size:.97rem;line-height:1.5}
+
+/* inner views */
+.page-head{background:linear-gradient(90deg,rgba(18,28,48,.94),rgba(18,28,48,.70)),var(--bg-img,none) 30% 60%/cover no-repeat,var(--navy);color:#FFFFFF}
+.page-head .wrap{padding-top:clamp(2rem,5vw,3.5rem);padding-bottom:clamp(2rem,5vw,3.5rem)}
+.page-head h1{font-size:clamp(2.1rem,4.4vw,3.1rem);line-height:1.1}
+.page-head h1::after{content:"";display:block;width:3rem;height:3px;border-radius:2px;background:var(--mint);margin-top:1rem}
+.page .body{padding-top:2.75rem;padding-bottom:4.5rem;display:grid;gap:2.25rem}
+.page h2{font-size:1.5rem;line-height:1.2;margin-top:.75rem}
+.page h3{font-size:1.12rem;line-height:1.3}
+.block{display:grid;gap:1rem;min-width:0}
+.prose{display:grid;gap:1rem;max-width:46rem;font-size:1.125rem}
+.note{color:var(--muted);font-size:.95rem}
+.bul{list-style:disc;padding-left:1.4rem;display:grid;gap:.6rem;max-width:56rem}
+.bul li::marker{color:var(--accent)}
+.bul .ex{white-space:nowrap}
+.bul .sm{color:var(--muted);font-size:.95rem}
+.rows{display:grid;border-top:1px solid var(--line);max-width:52rem}
+.rows>li{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:.2rem 1.5rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.rows .k{color:var(--muted);font-variant-numeric:tabular-nums}
+.rows .d{color:var(--muted);font-size:.98rem}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.25rem}
+.area{display:grid;gap:.65rem;align-content:start;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:14px;padding:1.3rem 1.35rem 1.4rem}
+.area p{font-size:1rem}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.tag{font:400 .74rem var(--mono);padding:.15rem .5rem;border-radius:5px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+.fig{margin:0;max-width:30rem;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.25rem 1.25rem 1rem}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{color:var(--muted);font-size:.9rem;line-height:1.45;margin-top:.6rem}
+.fig .n{fill:var(--bg);stroke:var(--ink);stroke-width:1.4}
+.fig .e{stroke:var(--ink);stroke-width:1.4;fill:none}
+.fig .loop{stroke:var(--accent);stroke-width:1.8;fill:none}
+.fig text{font-family:var(--mono);font-size:11px;fill:var(--muted)}
+.fig .lt{fill:var(--accent)}
+
+/* publications */
+.tools{display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:center;max-width:56rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{font:500 .9rem var(--font);padding:.42rem .9rem;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip span{color:var(--muted);font-size:.8rem;margin-left:.35rem;font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{background:var(--btn-bg);color:var(--btn-ink);border-color:var(--btn-bg)}
+.chip[aria-pressed="true"] span{color:inherit;opacity:.7}
+.search{flex:1 1 14rem;min-width:0;font:400 1rem var(--font);padding:.5rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink)}
+.search::placeholder{color:var(--muted)}
+.yr{display:grid;grid-template-columns:5rem minmax(0,1fr);gap:.5rem 1.5rem;border-top:1px solid var(--line);padding-top:1.1rem;max-width:62rem}
+.yr h2{margin:0;font-size:1.3rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.cite b{font-weight:700}
+.cite .pts{color:var(--muted)}
+.venues{display:flex;flex-wrap:wrap;gap:.45rem}
+.venue{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:.3rem .8rem;font-size:.95rem}
+.venue b{font-weight:600;color:var(--accent);margin-left:.4rem}
+.mail{font-size:clamp(1.3rem,3vw,1.8rem);font-weight:700}
+.linkrow{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+
+/* footer */
+footer{background:var(--navy);color:#FFFFFF;flex:none}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;align-items:center;padding-top:1.25rem;padding-bottom:1.25rem;font-size:.95rem}
+footer a{color:var(--mint)}
+footer .upd{margin-left:auto;opacity:.65;font-size:.85rem}
+
+@media (max-width:800px){
+  .brand svg{width:3rem;height:3rem}
+  .brand b{font-size:1rem}
+  .top nav{order:3;width:100%}
+  .hero{grid-template-columns:minmax(0,1fr);gap:1.5rem;padding-top:0;padding-bottom:2.5rem}
+  .portrait{order:-1;justify-self:start;max-width:9.5rem;aspect-ratio:1/1;border-width:5px;margin-top:-4.5rem}
+  .no-cover .portrait{margin-top:1.5rem}
+  .rows>li{grid-template-columns:minmax(0,1fr)}
+  .yr{grid-template-columns:minmax(0,1fr)}
+  footer .upd{margin-left:0}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home">
+      <!-- AMZ monogram inside a lasso: a path of states that closes into a loop, the witness shape of bounded model checking. The green dot is the initial state. -->
+      <svg viewBox="0 0 128 128" aria-hidden="true"><circle cx="70" cy="56" r="46" class="lg-line"/><path d="M37.47 88.53 L13 113" class="lg-line"/><path d="M60 102 L70.5 97 L70.5 107 Z" class="lg-ink"/><path d="M52.24 45.31 59.38 65.25H60.62Q61.3 65.25 61.6 65.56Q61.89 65.88 61.89 66.63Q61.89 67.37 61.6 67.69Q61.3 68 60.62 68H53.46Q52.77 68 52.48 67.69Q52.18 67.37 52.18 66.63Q52.18 65.88 52.48 65.56Q52.77 65.25 53.46 65.25H56.19L54.53 60.44H44.72L43.05 65.25H45.49Q46.18 65.25 46.47 65.56Q46.77 65.88 46.77 66.63Q46.77 67.37 46.47 67.69Q46.18 68 45.49 68H38.74Q38.05 68 37.76 67.69Q37.46 67.37 37.46 66.63Q37.46 65.88 37.76 65.56Q38.05 65.25 38.74 65.25H39.87L46.56 46.75H42.78Q42.09 46.75 41.8 46.44Q41.51 46.12 41.51 45.37Q41.51 44.63 41.8 44.31Q42.09 44 42.78 44H50.2Q51.01 44 51.51 44.31Q52 44.63 52.24 45.31ZM49.45 46.75 45.67 57.69H53.6L49.84 46.75Z M82.81 45.37Q82.81 46.12 82.52 46.44Q82.22 46.75 81.53 46.75H80.52L81.05 65.25H82.14Q82.83 65.25 83.12 65.56Q83.42 65.88 83.42 66.63Q83.42 67.37 83.12 67.69Q82.83 68 82.14 68H75.79Q75.11 68 74.81 67.69Q74.52 67.37 74.52 66.63Q74.52 65.88 74.81 65.56Q75.11 65.25 75.79 65.25H78.04L77.59 48.69L73.47 60.22Q73.2 60.92 72.77 61.23Q72.34 61.53 71.61 61.53Q70.88 61.53 70.44 61.23Q70.01 60.92 69.75 60.22L65.6 48.69L65.18 65.25H67.42Q68.11 65.25 68.4 65.56Q68.7 65.88 68.7 66.63Q68.7 67.37 68.4 67.69Q68.11 68 67.42 68H61.07Q60.39 68 60.09 67.69Q59.8 67.37 59.8 66.63Q59.8 65.88 60.09 65.56Q60.39 65.25 61.07 65.25H62.17L62.67 46.75H61.68Q60.99 46.75 60.7 46.44Q60.41 46.12 60.41 45.37Q60.41 44.63 60.7 44.31Q60.99 44 61.68 44H65.95Q66.43 44 66.71 44.16Q67 44.32 67.12 44.67L71.61 56.98L76.08 44.67Q76.3 44 77.27 44H81.53Q82.22 44 82.52 44.31Q82.81 44.63 82.81 45.37Z M102.35 45.37Q102.35 45.88 102.15 46.16L88.75 65.25H99.5V59.81Q99.5 59.1 99.85 58.8Q100.19 58.5 101.02 58.5Q101.85 58.5 102.19 58.8Q102.54 59.1 102.54 59.81V66.63Q102.54 67.37 102.24 67.69Q101.95 68 101.26 68H85.77Q85.09 68 84.79 67.69Q84.5 67.37 84.5 66.63Q84.5 66.18 84.78 65.76L98.11 46.75H87.96V51.78Q87.96 52.49 87.61 52.8Q87.27 53.1 86.44 53.1Q85.61 53.1 85.27 52.8Q84.92 52.49 84.92 51.78V45.37Q84.92 44.63 85.22 44.31Q85.51 44 86.2 44H101.08Q101.77 44 102.06 44.31Q102.35 44.63 102.35 45.37Z" class="lg-ink"/><circle cx="25.24" cy="100.76" r="3.9" class="lg-node"/><circle cx="37.47" cy="88.53" r="4.9" class="lg-node"/><circle cx="98.32" cy="19.75" r="4.9" class="lg-node"/><circle cx="105.24" cy="85.57" r="4.9" class="lg-node"/><circle cx="13" cy="113" r="6" class="lg-acc"/></svg>
+      <b id="site-name"></b>
+    </a>
+    <nav id="nav" aria-label="Main"></nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="lang-pl" data-lang="pl">PL</button>
+      <button type="button" id="lang-en" data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section data-view="home" id="home-view">
+    <div class="cover" id="cover"></div>
+    <div class="wrap hero">
+      <div>
+        <h1 id="h-headline"></h1>
+        <p class="lead" id="h-lead"></p>
+        <p class="sub" id="h-sub"></p>
+        <div class="btns" id="h-btns"></div>
+        <div class="quick" id="h-quick"></div>
+      </div>
+      <div class="portrait" id="h-portrait"></div>
+    </div>
+    <div class="wrap tiles" id="tiles"></div>
+  </section>
+
+  <section class="page" data-view="about" hidden><header class="page-head"><div class="wrap"><h1 data-ui="about"></h1></div></header><div class="wrap body"><div class="block" id="about-body"></div></div></section>
+
+  <section class="page" data-view="research" hidden><header class="page-head"><div class="wrap"><h1 data-ui="research"></h1></div></header><div class="wrap body">
+    <div class="block" id="research-intro"></div>
+    <figure class="fig">
+      <svg viewBox="0 0 320 96" role="img" aria-labelledby="fig-cap">
+        <defs>
+          <marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="var(--ink)"/></marker>
+          <marker id="ahl" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="var(--accent)"/></marker>
+        </defs>
+        <path class="loop" d="M290 50 C290 6, 138 6, 138 49" marker-end="url(#ahl)"/>
+        <text class="lt" x="214" y="12" text-anchor="middle">loop</text>
+        <line class="e" x1="38" y1="62" x2="72" y2="62" marker-end="url(#ah)"/>
+        <line class="e" x1="96" y1="62" x2="126" y2="62" marker-end="url(#ah)"/>
+        <line class="e" x1="150" y1="62" x2="180" y2="62" marker-end="url(#ah)"/>
+        <line class="e" x1="204" y1="62" x2="228" y2="62" stroke-dasharray="3 4"/>
+        <line class="e" x1="244" y1="62" x2="278" y2="62" marker-end="url(#ah)"/>
+        <circle class="n" cx="26" cy="62" r="11"/><circle class="n" cx="84" cy="62" r="11"/>
+        <circle class="n" cx="138" cy="62" r="11"/><circle class="n" cx="192" cy="62" r="11"/>
+        <circle class="n" cx="290" cy="62" r="11"/>
+        <text x="26" y="90" text-anchor="middle">s0</text><text x="84" y="90" text-anchor="middle">s1</text>
+        <text x="138" y="90" text-anchor="middle">s2</text><text x="192" y="90" text-anchor="middle">s3</text>
+        <text x="290" y="90" text-anchor="middle">sk</text>
+      </svg>
+      <figcaption id="fig-cap"></figcaption>
+    </figure>
+    <div class="block" id="research-body"></div>
+  </div></section>
+
+  <section class="page" data-view="publications" hidden><header class="page-head"><div class="wrap"><h1 data-ui="publications"></h1></div></header><div class="wrap body">
+    <p class="note" id="pub-count"></p>
+    <div class="tools">
+      <div class="chips" id="pub-chips" role="group"></div>
+      <input class="search" id="pub-search" type="search" autocomplete="off">
+    </div>
+    <div class="block" id="pub-list"></div>
+  </div></section>
+
+  <section class="page" data-view="teaching" hidden><header class="page-head"><div class="wrap"><h1 data-ui="teaching"></h1></div></header><div class="wrap body"><div class="block" id="teaching-body"></div></div></section>
+  <section class="page" data-view="conferences" hidden><header class="page-head"><div class="wrap"><h1 data-ui="conferences"></h1></div></header><div class="wrap body"><div class="block" id="conf-body"></div></div></section>
+  <section class="page" data-view="media" hidden><header class="page-head"><div class="wrap"><h1 data-ui="media"></h1></div></header><div class="wrap body"><div class="block" id="media-body"></div></div></section>
+  <section class="page" data-view="contact" hidden><header class="page-head"><div class="wrap"><h1 data-ui="contact"></h1></div></header><div class="wrap body"><div class="block" id="contact-body"></div></div></section>
+</main>
+
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script>
+/* ======================================================================================
+   CONTENT — EDIT HERE. Everything the page shows comes from this block.
+
+   How to edit:
+   - Text in two languages is written as { pl: "...", en: "..." }.
+   - To add a publication, copy one line in `publications` and change it.
+     type: "journal" | "conference" | "workshop".  url is optional ("" = no link).
+     points is optional, e.g. points: "140 pkt, IF 4.9" (shown in brackets after the entry).
+     The list is sorted and grouped by year automatically; your name is bolded automatically.
+   - To add a course, an event, a grant or a link, copy a line in the matching list.
+   - An empty list ([]) hides its part of the page.
+   - photo: "" shows initials. On your own server put e.g. "photo.jpg" next to this file.
+   ====================================================================================== */
+const CONTENT = {
+  name: "Agnieszka M. Zbrzezny",
+  initials: "AMZ",
+  nameWithTitle: { pl: "dr Agnieszka M. Zbrzezny", en: "Agnieszka M. Zbrzezny, PhD" },
+  headline: { pl: "Weryfikacja formalna i wiarygodna AI", en: "Formal Verification and Trustworthy AI" },
+  myNames: ["Agnieszka M. Zbrzezny", "Agnieszka Zbrzezny"],
+  photo: "photo.jpg",          // portrait file next to this page ("" = show initials)
+  background: "bg.jpg",        // background photo ("" = plain page)
+  updated: "2026-12-15",
+
+  role: {
+    pl: "dr, adiunkt, koordynatorka specjalności Sztuczna inteligencja i uczenie maszynowe",
+    en: "PhD, Assistant Professor, coordinator of the Artificial Intelligence and Machine Learning specialisation"
+  },
+  affiliation: {
+    pl: "Uniwersytet SWPS, Wydział Projektowania w Warszawie",
+    en: "SWPS University, Faculty of Design in Warsaw"
+  },
+  tagline: {
+    pl: "Zajmuję się formalną weryfikacją systemów, w których liczy się czas: sprawdzam, czy protokoły bezpieczeństwa i systemy wieloagentowe robią to, co obiecują, zanim zrobi to za mnie atakujący.",
+    en: "I work on formal verification of systems where time matters: checking that security protocols and multi-agent systems do what they promise before an attacker checks it for me."
+  },
+  figureCaption: {
+    pl: "Ścieżka długości k z pętlą: kształt świadka, którego szuka ograniczona weryfikacja modelowa.",
+    en: "A k-path with a loop: the witness shape that bounded model checking searches for."
+  },
+
+  email: "azbrzezny@swps.edu.pl",
+  links: [
+    { label: "ORCID",          url: "https://orcid.org/0000-0001-9897-3561" },
+    { label: "Google Scholar", url: "https://scholar.google.com/citations?user=NdjpJCcAAAAJ" },
+    { label: "Scopus",         url: "https://www.scopus.com/authid/detail.uri?authorId=53867467000" },
+    { label: "DBLP",           url: "https://dblp.org/pid/26/10265.html" },
+    { label: "GitHub",         url: "https://github.com/agazbrzezny" },
+    { label: "LinkedIn",       url: "https://www.linkedin.com/in/agnieszka-m-zbrzezny-phd-110a71ab/" }
+  ],
+
+  about: {
+    pl: [
+      "Jestem adiunktem w Katedrze Informatyki Uniwersytetu SWPS w Warszawie, gdzie koordynuję specjalność Sztuczna inteligencja i uczenie maszynowe na kierunku informatyka. Rozwijam metody ograniczonej weryfikacji modelowej oparte na SAT i SMT dla systemów czasowych i wieloagentowych, ze szczególnym naciskiem na protokoły bezpieczeństwa, których poprawność zależy od czasu. Od 1 marca 2027 r. będę pracować w NASK.",
+      "Badam też odporność i wyjaśnialność modeli uczenia maszynowego. Doktorat obroniłam w Instytucie Podstaw Informatyki PAN, a staż podoktorski odbyłam na Uniwersytecie Oksfordzkim w grupie prof. Marty Kwiatkowskiej."
+    ],
+    en: [
+      "I am an assistant professor in the Department of Computer Science at SWPS University in Warsaw, where I coordinate the Artificial Intelligence and Machine Learning specialisation of the Computer Science programme. I develop SAT- and SMT-based bounded model checking methods for timed and multi-agent systems, with a focus on security protocols whose correctness depends on time. From 1 March 2027 I will be working at NASK.",
+      "I also study the robustness and explainability of machine learning models. I received my PhD from the Institute of Computer Science of the Polish Academy of Sciences, and was a postdoctoral researcher at the University of Oxford in the group of Prof. Marta Kwiatkowska."
+    ]
+  },
+  career: [
+    { when: "od 03.2027",  what: { pl: "NASK (Naukowa i Akademicka Sieć Komputerowa), Warszawa", en: "NASK (Research and Academic Computer Network), Warsaw" },
+                           note: { pl: "od 1 marca 2027 r.", en: "from 1 March 2027" } },
+    { when: "2023 –",      what: { pl: "Uniwersytet SWPS, Wydział Projektowania, Katedra Informatyki", en: "SWPS University, Faculty of Design, Department of Computer Science" },
+                           note: { pl: "adiunkt badawczo-dydaktyczny, koordynatorka specjalności Sztuczna inteligencja i uczenie maszynowe; do 30.09.2026 kierowniczka Katedry Informatyki", en: "assistant professor (research and teaching), coordinator of the AI and Machine Learning specialisation; head of the Department of Computer Science until 30 September 2026" } },
+    { when: "2026",        what: { pl: "Samsung R&D Institute Poland, Warszawa", en: "Samsung R&D Institute Poland, Warsaw" },
+                           note: { pl: "staż naukowy, obszar Software Security and Engineering", en: "research internship, Software Security and Engineering area" } },
+    { when: "2018 – 2026", what: { pl: "Uniwersytet Warmińsko-Mazurski w Olsztynie, Wydział Matematyki i Informatyki", en: "University of Warmia and Mazury in Olsztyn, Faculty of Mathematics and Computer Science" },
+                           note: { pl: "adiunkt badawczo-dydaktyczny", en: "assistant professor (research and teaching)" } },
+    { when: "2021",        what: { pl: "Jednostka Wojskowa Komandosów w Lublińcu", en: "Military Commando Unit in Lubliniec" },
+                           note: { pl: "informatyk", en: "IT specialist" } },
+    { when: "2019 – 2020", what: { pl: "University of Oxford, Department of Computer Science", en: "University of Oxford, Department of Computer Science" },
+                           note: { pl: "research associate, grupa prof. Marty Kwiatkowskiej", en: "research associate, group of Prof. Marta Kwiatkowska" } },
+    { when: "2018 – 2019", what: { pl: "Wyższa Szkoła Policji w Szczytnie", en: "Police Academy in Szczytno" },
+                           note: { pl: "wykładowca", en: "lecturer" } },
+    { when: "2018",        what: { pl: "Jednostka Wojskowa Komandosów w Lublińcu", en: "Military Commando Unit in Lubliniec" },
+                           note: { pl: "informatyk", en: "IT specialist" } },
+    { when: "2018",        what: { pl: "Uniwersytet Humanistyczno-Przyrodniczy im. Jana Długosza w Częstochowie, Instytut Matematyki i Informatyki", en: "Jan Długosz University in Częstochowa, Institute of Mathematics and Computer Science" },
+                           note: { pl: "adiunkt", en: "assistant professor" } },
+    { when: "2009 – 2018", what: { pl: "Uniwersytet Humanistyczno-Przyrodniczy im. Jana Długosza w Częstochowie, Instytut Matematyki i Informatyki", en: "Jan Długosz University in Częstochowa, Institute of Mathematics and Computer Science" },
+                           note: { pl: "asystent", en: "teaching and research assistant" } }
+  ],
+  // Research internships. Empty list = hidden.
+  internships: [
+    { when: "09 – 12.2015", what: { pl: "Middlesex University London, School of Science and Technology", en: "Middlesex University London, School of Science and Technology" }, note: { pl: "staż naukowy", en: "research internship" } },
+    { when: "2014 – 2015",  what: { pl: "Projekt PO KL „Information technologies: Research and their interdisciplinary applications”", en: "EU-funded project “Information technologies: Research and their interdisciplinary applications”" }, note: { pl: "dwa staże naukowe (07.2014 – 01.2015 i 02 – 05.2015)", en: "two research internships (07.2014 – 01.2015 and 02 – 05.2015)" } },
+    { when: "02 – 06.2014", what: { pl: "Instytut Podstaw Informatyki Polskiej Akademii Nauk, Warszawa", en: "Institute of Computer Science, Polish Academy of Sciences, Warsaw" }, note: { pl: "staż naukowy", en: "research internship" } },
+    { when: "08 – 09.2013", what: { pl: "Middlesex University London, School of Science and Technology", en: "Middlesex University London, School of Science and Technology" }, note: { pl: "staż naukowy", en: "research internship" } }
+  ],
+  education: [
+    { when: "2017",        what: { pl: "Doktor nauk technicznych w zakresie informatyki, Instytut Podstaw Informatyki PAN", en: "PhD in computer science, Institute of Computer Science, Polish Academy of Sciences" },
+                           note: { pl: "rozprawa „Wybrane metody weryfikacji modelowej bazujące na SAT i SMT”, promotor: dr hab. Bożena Woźna-Szcześniak", en: "thesis “Selected SAT- and SMT-based model checking methods”, supervisor: Bożena Woźna-Szcześniak" } },
+    { when: "2011 – 2015", what: { pl: "Interdyscyplinarne studia doktoranckie Polskiej Akademii Nauk", en: "Interdisciplinary PhD studies, Polish Academy of Sciences" },
+                           note: { pl: "„Information Technologies: Research and Their Interdisciplinary Applications”", en: "“Information Technologies: Research and Their Interdisciplinary Applications”" } },
+    { when: "2007 – 2009", what: { pl: "Magister informatyki, Akademia im. Jana Długosza w Częstochowie", en: "MSc in computer science, Jan Długosz Academy in Częstochowa" },
+                           note: { pl: "specjalność: oprogramowanie komputerów", en: "specialisation: computer software" } },
+    { when: "2004 – 2007", what: { pl: "Licencjat z informatyki, Akademia im. Jana Długosza w Częstochowie", en: "BSc in computer science, Jan Długosz Academy in Częstochowa" },
+                           note: { pl: "specjalność: oprogramowanie komputerów", en: "specialisation: computer software" } }
+  ],
+  // Awards and distinctions. Empty list = the section is hidden.
+  awards: [
+    { when: "2025", url: "https://www.mdpi.com/about/announcements/11806", text: { pl: "Mathematics Exceptional Reviewer Award (MDPI)", en: "Mathematics Exceptional Reviewer Award (MDPI)" } },
+    { when: "2024", url: "", text: { pl: "Indywidualna nagroda Rektora UWM za osiągnięcia organizacyjne", en: "Individual award of the Rector of UWM for organisational achievements" } },
+    { when: "2024", url: "", text: { pl: "Indywidualna nagroda Dziekan Wydziału Projektowania Uniwersytetu SWPS za osiągnięcia dydaktyczne", en: "Individual award of the Dean of the Faculty of Design, SWPS University, for teaching achievements" } },
+    { when: "2023", url: "", text: { pl: "Indywidualna nagroda Rektora UWM za osiągnięcia organizacyjne", en: "Individual award of the Rector of UWM for organisational achievements" } },
+    { when: "2023", url: "", text: { pl: "Indywidualna nagroda Dziekan Wydziału Projektowania Uniwersytetu SWPS za osiągnięcia dydaktyczne i organizacyjne", en: "Individual award of the Dean of the Faculty of Design, SWPS University, for teaching and organisational achievements" } },
+    { when: "2022", url: "", text: { pl: "Indywidualna nagroda Rektora UWM za osiągnięcia naukowe", en: "Individual award of the Rector of UWM for research achievements" } },
+    { when: "2021", url: "", text: { pl: "Indywidualna nagroda Rektora UWM za osiągnięcia naukowe", en: "Individual award of the Rector of UWM for research achievements" } },
+    { when: "2016", url: "", text: { pl: "The Best Paper Award na konferencji KES-AMSTA 2016 (Teneryfa) za artykuł „Efficient Model Checking Timed and Weighted Interpreted Systems Using SMT and SAT Solvers” (z A. Zbrzeznym i F. Raimondim)",
+                                     en: "The Best Paper Award at KES-AMSTA 2016 (Tenerife) for “Efficient Model Checking Timed and Weighted Interpreted Systems Using SMT and SAT Solvers” (with A. Zbrzezny and F. Raimondi)" } },
+    { when: "2015", url: "", text: { pl: "Indywidualna nagroda Rektora za osiągnięcia naukowe", en: "Individual Rector's award for research achievements" } },
+    { when: "2013", url: "", text: { pl: "Award of Scientific Excellence na konferencji DCAI 2013 za artykuł „Two Approaches to Bounded Model Checking for a Soft Real-Time Epistemic Computation Tree Logic” (z A. Męskim, B. Woźną-Szcześniak i A. Zbrzeznym)",
+                                     en: "Award of Scientific Excellence at DCAI 2013 for “Two Approaches to Bounded Model Checking for a Soft Real-Time Epistemic Computation Tree Logic” (with A. Męski, B. Woźna-Szcześniak and A. Zbrzezny)" } }
+  ],
+
+  research: [
+    { title: { pl: "Weryfikacja czasowych protokołów bezpieczeństwa", en: "Verification of timed security protocols" },
+      text:  { pl: "Modeluję wykonania protokołów jako czasowe systemy interpretowane i sprawdzam własności zależne od czasu za pomocą solwerów SMT, z uwzględnieniem wiedzy uczestników i intruza.",
+               en: "I model protocol executions as timed interpreted systems and check time-dependent properties with SMT solvers, tracking what honest participants and the intruder know." },
+      tags: ["timed interpreted systems", "SMT", "intruder model"] },
+    { title: { pl: "Ograniczona weryfikacja modelowa", en: "Bounded model checking" },
+      text:  { pl: "Opracowuję i porównuję translacje do SAT i SMT dla automatów czasowych oraz systemów czasowych i ważonych, dla logik metrycznych i epistemicznych.",
+               en: "I design and compare SAT and SMT encodings for timed automata and for timed and weighted systems, covering metric and epistemic temporal logics." },
+      tags: ["MTL", "MTLK", "WELTLK", "WECTLK", "timed automata"] },
+    { title: { pl: "Wiarygodna sztuczna inteligencja", en: "Trustworthy AI" },
+      text:  { pl: "Badam odporność na ataki adwersarialne i wyjaśnialność modeli uczenia maszynowego, a także wykrywanie podatności w kodzie z użyciem dużych modeli językowych.",
+               en: "I study adversarial robustness and explainability of machine learning models, and the use of large language models for finding vulnerabilities in code." },
+      tags: ["robust explanations", "adversarial robustness", "LLM"] }
+  ],
+  software: [
+    { name: "BMC4TimeSec",
+      text: { pl: "Narzędzie do weryfikacji czasowych protokołów bezpieczeństwa metodą ograniczonej weryfikacji modelowej opartej na SMT, z modelowaniem wieloagentowym (TIS i TIIS). Pokazane na AAMAS 2026.",
+              en: "End-to-end tool for verifying timed security protocols with SMT-based bounded model checking and multi-agent modelling (TIS and TIIS). Demonstrated at AAMAS 2026." },
+      links: [ { label: "GitHub", url: "https://github.com/agazbrzezny/BMC4TimeSec" }, { label: "arXiv", url: "https://arxiv.org/abs/2602.17590" }, { label: "wideo / video", url: "https://youtu.be/aNybKz6HwdA" } ] },
+    { name: "VerSecTis",
+      text: { pl: "Agentowy weryfikator modelowy dla protokołów bezpieczeństwa (AAMAS 2020).", en: "Agent-based model checker for security protocols (AAMAS 2020)." },
+      links: [] }
+  ],
+  github: { url: "https://github.com/agazbrzezny",
+            text: { pl: "Kod moich narzędzi i eksperymentów publikuję na GitHubie.", en: "I publish the code of my tools and experiments on GitHub." } },
+  grants: [
+    { name: "NCN PRELUDIUM", number: "2014/15/N/ST6/05079",
+      title: { pl: "Wybrane metody weryfikacji modelowej wykorzystujące testery SMT", en: "Selected SMT-based model checking methods" },
+      text:  { pl: "kierowniczka projektu, 13.07.2015 – 12.07.2017", en: "principal investigator, 13 July 2015 – 12 July 2017" } },
+    { name: "NCN OPUS", number: "2011/01/B/ST6/05317",
+      title: { pl: "Opracowanie oraz implementacja metod weryfikacji modelowej dla systemów czasu rzeczywistego i wieloagentowych", en: "Development and implementation of model checking methods for real-time and multi-agent systems" },
+      text:  { pl: "wykonawczyni (research fellow), 8.12.2011 – 7.12.2014", en: "research fellow, 8 December 2011 – 7 December 2014" } }
+  ],
+
+  publications: [
+    { year: 2026, type: "journal",    title: "From Synchronous to Interleaved: Rethinking Time and Concurrency in Protocol Verification", authors: "Agnieszka M. Zbrzezny", venue: "Logic Journal of the IGPL 34(6), 2026", url: "https://doi.org/10.1093/jigpal/jzag054", points: "" },
+    { year: 2026, type: "journal",    title: "From Timed Interpreted Systems to Split-Step Timed Interpreted Systems: Making Delivery Delay Explicit and Deciding Realizability in Security Protocol Verification", authors: "Agnieszka M. Zbrzezny", venue: "IEEE Access 14, 2026", url: "https://doi.org/10.1109/ACCESS.2026.3738640", points: "" },
+    { year: 2026, type: "conference", title: "Split-Step Channel Models for Timed Security Protocols: Verification Precision and Cost at Scale", authors: "Agnieszka M. Zbrzezny", venue: "MASCOTS 2026", url: "", points: "" },
+    { year: 2026, type: "conference", title: "BMC4TimeSec: Verification of Timed Security Protocols", authors: "Agnieszka M. Zbrzezny", venue: "AAMAS 2026 (demo)", url: "https://arxiv.org/abs/2602.17590", points: "" },
+
+    { year: 2025, type: "journal",    title: "Artificial Intelligence in Dermatology: A Review of Methods, Clinical Applications, and Perspectives", authors: "Agnieszka M. Zbrzezny, Tomasz Krzywicki", venue: "Applied Sciences 15(14), 2025", url: "https://doi.org/10.3390/app15147856", points: "" },
+
+    { year: 2024, type: "journal",    title: "Timed Interpreted Systems as a New Agent-Based Formalism for Verification of Timed Security Protocols", authors: "Agnieszka M. Zbrzezny, Olga Siedlecka-Lamch, Sabina Szymoniak, Andrzej Zbrzezny, Mirosław Kurkowski", venue: "Applied Sciences 14(22), 2024", url: "https://doi.org/10.3390/app142210333", points: "" },
+
+    { year: 2023, type: "journal",    title: "A Global Review of Publicly Available Datasets Containing Fundus Images: Characteristics, Barriers to Access, Usability, and Generalizability", authors: "Tomasz Krzywicki, Piotr Brona, Agnieszka M. Zbrzezny, Andrzej E. Grzybowski", venue: "Journal of Clinical Medicine 12(10), 2023", url: "https://doi.org/10.3390/jcm12103587", points: "" },
+    { year: 2023, type: "journal",    title: "Deceptive Tricks in Artificial Intelligence: Adversarial Attacks in Ophthalmology", authors: "Agnieszka M. Zbrzezny, Andrzej E. Grzybowski", venue: "Journal of Clinical Medicine 12(9), 2023", url: "https://doi.org/10.3390/jcm12093266", points: "" },
+
+    { year: 2022, type: "journal",    title: "Bounded Model Checking for Metric Temporal Logic Properties of Timed Automata with Digital Clocks", authors: "Agnieszka M. Zbrzezny, Andrzej Zbrzezny", venue: "Sensors 22(23), 2022", url: "https://doi.org/10.3390/s22239552", points: "" },
+    { year: 2022, type: "journal",    title: "Practical Approach in Verification of Security Systems Using Satisfiability Modulo Theories", authors: "Agnieszka M. Zbrzezny, Sabina Szymoniak, Mirosław Kurkowski", venue: "Logic Journal of the IGPL 30(2), 2022", url: "https://doi.org/10.1093/jigpal/jzaa062", points: "" },
+    { year: 2022, type: "conference", title: "SMT-based BMC for Dense Timed Interpreted Systems and EMTLK Properties", authors: "Agnieszka M. Zbrzezny, Andrzej Zbrzezny, Bożena Woźna-Szcześniak", venue: "ICAART 2022", url: "https://doi.org/10.5220/0010882100003116", points: "" },
+
+    { year: 2021, type: "journal",    title: "SAT and SMT-Based Verification of Security Protocols Including Time Aspects", authors: "Sabina Szymoniak, Olga Siedlecka-Lamch, Agnieszka M. Zbrzezny, Andrzej Zbrzezny, Mirosław Kurkowski", venue: "Sensors 21(9), 2021", url: "https://doi.org/10.3390/s21093055", points: "" },
+    { year: 2021, type: "conference", title: "On Guaranteed Optimal Robust Explanations for NLP Models", authors: "Emanuele La Malfa, Rhiannon Michelmore, Agnieszka M. Zbrzezny, Nicola Paoletti, Marta Kwiatkowska", venue: "IJCAI 2021", url: "https://arxiv.org/abs/2105.03640", points: "" },
+    { year: 2021, type: "conference", title: "Towards a Formal Verification of Seamless Cryptographic Rekeying in Real-Time Communication Systems", authors: "Heiko Bühler, Andrzej Zbrzezny, Agnieszka M. Zbrzezny, Andreas Walz, Axel Sikora", venue: "IDAACS 2021", url: "https://doi.org/10.1109/IDAACS53288.2021.9660937", points: "" },
+
+    { year: 2020, type: "conference", title: "VerSecTis - An Agent based Model Checker for Security Protocols", authors: "Agnieszka M. Zbrzezny, Andrzej Zbrzezny, Sabina Szymoniak, Olga Siedlecka-Lamch, Mirosław Kurkowski", venue: "AAMAS 2020", url: "", points: "" },
+
+    { year: 2019, type: "conference", title: "SMT Solvers as Efficient Tools for Automatic Time Properties Verification of Security Protocols", authors: "Agnieszka M. Zbrzezny, Olga Siedlecka-Lamch, Sabina Szymoniak, Mirosław Kurkowski", venue: "PDCAT 2019", url: "", points: "" },
+    { year: 2019, type: "workshop",   title: "Checking MTL Properties of Timed Automata with Dense Time using Satisfiability Modulo Theories (Extended Abstract)", authors: "Agnieszka M. Zbrzezny, Andrzej Zbrzezny", venue: "CS&P 2019", url: "", points: "" },
+    { year: 2019, type: "conference", title: "Efficient Verification of Security Protocols Time Properties Using SMT Solvers", authors: "Agnieszka M. Zbrzezny, Sabina Szymoniak, Mirosław Kurkowski", venue: "CISIS-ICEUTE 2019", url: "https://doi.org/10.1007/978-3-030-20005-3_3", points: "" },
+
+    { year: 2018, type: "conference", title: "SAT-Based BMC Approach to Verifying Real-Time Properties of Multi-Agent Systems", authors: "Agnieszka M. Zbrzezny, Andrzej Zbrzezny", venue: "AICCSA 2018", url: "", points: "" },
+
+    { year: 2017, type: "journal",    title: "SMT-based Searching for k-quasi-optimal Runs in Weighted Timed Automata", authors: "Bożena Woźna-Szcześniak, Agnieszka M. Zbrzezny, Andrzej Zbrzezny", venue: "Fundamenta Informaticae 152(4), 2017", url: "https://doi.org/10.3233/FI-2017-1527", points: "" },
+    { year: 2017, type: "journal",    title: "Comparing SAT-based Bounded Model Checking RTECTL and ECTL Properties", authors: "Agnieszka M. Zbrzezny", venue: "Technical Sciences 20(1), 2017", url: "", points: "" },
+    { year: 2017, type: "journal",    title: "Comparing SAT- and SMT-based Bounded Model Checking for ECTL Properties", authors: "Agnieszka M. Zbrzezny", venue: "Scientific Issues of Jan Długosz University in Częstochowa. Mathematics 22, 2017", url: "", points: "" },
+    { year: 2017, type: "conference", title: "Simple SMT-Based Bounded Model Checking for Timed Interpreted Systems", authors: "Agnieszka M. Zbrzezny, Andrzej Zbrzezny", venue: "IJCRS 2017", url: "https://doi.org/10.1007/978-3-319-60840-2_35", points: "" },
+    { year: 2017, type: "conference", title: "Simple Bounded MTLK Model Checking for Timed Interpreted Systems", authors: "Agnieszka M. Zbrzezny, Andrzej Zbrzezny", venue: "KES-AMSTA 2017", url: "https://doi.org/10.1007/978-3-319-59394-4_9", points: "" },
+    { year: 2017, type: "conference", title: "SAT-Versus SMT-Based BMC for TWIS and the Existential Fragment of WCTL with Knowledge", authors: "Agnieszka M. Zbrzezny", venue: "KES-AMSTA 2017", url: "https://doi.org/10.1007/978-3-319-59394-4_11", points: "" },
+
+    { year: 2016, type: "journal",    title: "A Comparison of SMT-solvers for Timed Weighted Interpreted Systems", authors: "Agnieszka M. Zbrzezny", venue: "Scientific Issues of Jan Długosz University in Częstochowa. Mathematics 21, 2016", url: "", points: "" },
+    { year: 2016, type: "conference", title: "Verifying Real-Time Properties of Multi-agent Systems via SMT-Based Bounded Model Checking", authors: "Agnieszka M. Zbrzezny, Andrzej Zbrzezny", venue: "PRIMA 2016", url: "https://doi.org/10.1007/978-3-319-44832-9_9", points: "" },
+    { year: 2016, type: "conference", title: "Efficient Model Checking Timed and Weighted Interpreted Systems Using SMT and SAT Solvers", authors: "Agnieszka M. Zbrzezny, Andrzej Zbrzezny, Franco Raimondi", venue: "KES-AMSTA 2016", url: "https://doi.org/10.1007/978-3-319-39883-9_4", points: "" },
+    { year: 2016, type: "workshop",   title: "Simple Bounded MTL Model Checking for Discrete Timed Automata (Extended Abstract)", authors: "Agnieszka Zbrzezny, Andrzej Zbrzezny", venue: "CS&P 2016", url: "", points: "" },
+
+    { year: 2015, type: "journal",    title: "Checking RTECTL Properties of STSs via SMT-based Bounded Model Checking", authors: "Agnieszka M. Zbrzezny, Andrzej Zbrzezny", venue: "International Journal of Interactive Multimedia and Artificial Intelligence, 2015", url: "", points: "" },
+    { year: 2015, type: "journal",    title: "SMT-based Reachability Analysis for Simply-Timed Systems", authors: "Agnieszka M. Zbrzezny, Andrzej Zbrzezny", venue: "Scientific Issues of Jan Długosz University in Częstochowa. Mathematics 20, 2015", url: "https://doi.org/10.16926/m.2015.20.09", points: "" },
+    { year: 2015, type: "conference", title: "Checking WELTLK Properties of Weighted Interpreted Systems via SMT-Based Bounded Model Checking", authors: "Agnieszka M. Zbrzezny, Andrzej Zbrzezny", venue: "PRIMA 2015", url: "https://doi.org/10.1007/978-3-319-25524-8_49", points: "" },
+    { year: 2015, type: "conference", title: "SMT-based Bounded Model Checking for Weighted Interpreted Systems and for Weighted Epistemic ECTL", authors: "Agnieszka M. Zbrzezny, Bożena Woźna-Szcześniak, Andrzej Zbrzezny", venue: "AAMAS 2015", url: "", points: "" },
+    { year: 2015, type: "workshop",   title: "Selected Methods of Model Checking using SAT and SMT-solvers (Doctoral Consortium)", authors: "Agnieszka M. Zbrzezny", venue: "AAMAS 2015 (doctoral consortium)", url: "", points: "" },
+    { year: 2015, type: "conference", title: "Selected Methods of Model Checking Using SAT and SMT-Solvers", authors: "Agnieszka M. Zbrzezny", venue: "PAAMS 2015 (Trends volume)", url: "https://doi.org/10.1007/978-3-319-19629-9_27", points: "" },
+    { year: 2015, type: "conference", title: "Checking WECTLK Properties of Timed Real-Weighted Interpreted Systems via SMT-Based Bounded Model Checking", authors: "Agnieszka M. Zbrzezny, Andrzej Zbrzezny", venue: "EPIA 2015", url: "https://doi.org/10.1007/978-3-319-23485-4_64", points: "" },
+    { year: 2015, type: "conference", title: "SMT-Based Bounded Model Checking for Weighted Epistemic ECTL", authors: "Agnieszka M. Zbrzezny, Bożena Woźna-Szcześniak, Andrzej Zbrzezny", venue: "EPIA 2015", url: "https://doi.org/10.1007/978-3-319-23485-4_65", points: "" },
+    { year: 2015, type: "conference", title: "Checking RTECTL Properties of STSs via SMT-Based Bounded Model Checking", authors: "Agnieszka M. Zbrzezny, Andrzej Zbrzezny", venue: "DCAI 2015", url: "https://doi.org/10.1007/978-3-319-19638-1_7", points: "" },
+    { year: 2015, type: "workshop",   title: "Checking WECTLK Properties of TRWISs via SMT-based Bounded Model Checking", authors: "Agnieszka Zbrzezny, Andrzej Zbrzezny", venue: "ICCSW 2015", url: "https://doi.org/10.4230/OASIcs.ICCSW.2015.78", points: "" },
+    { year: 2015, type: "workshop",   title: "SMT-based Searching for k-quasi-optimal Runs in Weighted Timed Automata", authors: "Bożena Woźna-Szcześniak, Agnieszka M. Zbrzezny, Andrzej Zbrzezny", venue: "CS&P 2015", url: "", points: "" },
+
+    { year: 2014, type: "conference", title: "Bounded Model Checking for Weighted Interpreted Systems and for Flat Weighted Epistemic Computation Tree Logic", authors: "Bożena Woźna-Szcześniak, Ireneusz Szcześniak, Agnieszka Zbrzezny, Andrzej Zbrzezny", venue: "PRIMA 2014", url: "", points: "" },
+    { year: 2014, type: "workshop",   title: "System Monitoring with Extended Message Sequence Chart (Extended Abstract)", authors: "Agnieszka Zbrzezny, Andrzej Zbrzezny", venue: "CS&P 2014", url: "", points: "" },
+    { year: 2014, type: "workshop",   title: "A Comparison of SAT-Based and SMT-Based Bounded Model Checking Methods for ECTL", authors: "Agnieszka Zbrzezny, Andrzej Zbrzezny", venue: "CS&P 2014", url: "", points: "" },
+
+    { year: 2013, type: "conference", title: "SAT-Based Bounded Model Checking for Weighted Interpreted Systems and Weighted Linear Temporal Logic", authors: "Bożena Woźna-Szcześniak, Agnieszka Zbrzezny, Andrzej Zbrzezny", venue: "PRIMA 2013", url: "", points: "" },
+    { year: 2013, type: "workshop",   title: "SAT-Based Bounded Model Checking for RTECTL and Simply-Timed Systems", authors: "Bożena Woźna-Szcześniak, Agnieszka Zbrzezny, Andrzej Zbrzezny", venue: "EPEW 2013", url: "https://doi.org/10.1007/978-3-642-40725-3_26", points: "" },
+    { year: 2013, type: "conference", title: "Two Approaches to Bounded Model Checking for a Soft Real-Time Epistemic Computation Tree Logic", authors: "Artur Męski, Bożena Woźna-Szcześniak, Agnieszka Zbrzezny, Andrzej Zbrzezny", venue: "DCAI 2013", url: "", points: "" },
+
+    { year: 2011, type: "conference", title: "The BMC Method for the Existential Part of RTCTLK and Interleaved Interpreted Systems", authors: "Bożena Woźna-Szcześniak, Agnieszka Zbrzezny, Andrzej Zbrzezny", venue: "EPIA 2011", url: "", points: "" },
+    { year: 2011, type: "journal",    title: "Verifying RTECTL Properties of a Train Controller System", authors: "Bożena Woźna-Szcześniak, Agnieszka Zbrzezny, Andrzej Zbrzezny", venue: "Scientific Issues of Jan Długosz University in Częstochowa. Mathematics 16, 2011", url: "", points: "" }
+  ],
+
+  teaching: {
+    intro: {
+      pl: "Na Uniwersytecie SWPS prowadzę zajęcia na kierunku informatyka i koordynuję specjalność Sztuczna inteligencja i uczenie maszynowe. Zależy mi na tym, żeby studenci rozumieli, dlaczego algorytm działa, a nie tylko że działa.",
+      en: "At SWPS University I teach in the Computer Science programme and coordinate its Artificial Intelligence and Machine Learning specialisation. I care that students understand why an algorithm works, and not only that it does."
+    },
+    courses: [
+      // lang: tag shown in brackets. url: link to materials ("" = no link). archived: true = crossed out.
+      { name: { pl: "Algorytmy i struktury danych", en: "Algorithms and Data Structures" }, lang: "PL/EN", url: "", archived: false },
+      { name: { pl: "Programowanie w języku C",     en: "Programming in C" },               lang: "PL/EN", url: "", archived: false },
+      { name: { pl: "Analiza danych",               en: "Data Analysis" },                  lang: "PL/EN", url: "", archived: false },
+      { name: { pl: "Uczenie maszynowe",            en: "Machine Learning" },               lang: "",      url: "", archived: false }
+    ],
+    // Links shown under the intro, e.g. the programme you coordinate.
+    links: [
+      { label: { pl: "Specjalność Sztuczna inteligencja i uczenie maszynowe na Uniwersytecie SWPS (koordynatorka)", en: "Artificial Intelligence and Machine Learning specialisation at SWPS University (coordinator)" },
+        url: "https://swps.pl/oferta/warszawa/studia-pierwszego-stopnia/it/sztuczna-inteligencja-i-uczenie-maszynowe" }
+    ],
+    supervision: {
+      pl: "Prowadzę prace licencjackie i magisterskie, między innymi z uczenia maszynowego, weryfikacji formalnej i bezpieczeństwa. Jeśli szukasz promotora, napisz do mnie.",
+      en: "I supervise bachelor's and master's theses, among others in machine learning, formal verification and security. If you are looking for a supervisor, write to me."
+    }
+  },
+
+  events: [
+    { when: "2026", name: "MASCOTS 2026", place: "Genoa, Italy",
+      what: { pl: "Referat: Split-Step Channel Models for Timed Security Protocols: Verification Precision and Cost at Scale", en: "Talk: Split-Step Channel Models for Timed Security Protocols: Verification Precision and Cost at Scale" } },
+    { when: "25–29.05.2026", name: "AAMAS 2026", place: "Paphos, Cyprus", what: { pl: "Demo: BMC4TimeSec", en: "Demo: BMC4TimeSec" } },
+    { when: "2025", name: "Google Research@ 2025", place: "", what: { pl: "", en: "" } },
+    { when: "2024", name: "Perspektywy Women in Tech Summit 2024", place: "", what: { pl: "", en: "" } },
+    { when: "2023", name: "Perspektywy Women in Tech Summit 2023", place: "", what: { pl: "", en: "" } },
+    { when: "2023", name: "2nd International Conference Artificial Intelligence in Ophthalmology 2023", place: "", what: { pl: "", en: "" } },
+    { when: "9–13.05.2020", name: "AAMAS 2020", place: "online (Auckland, New Zealand)", what: { pl: "VerSecTis - An Agent based Model Checker for Security Protocols", en: "VerSecTis - An Agent based Model Checker for Security Protocols" } },
+    { when: "5–7.12.2019", name: "PDCAT 2019", place: "Gold Coast, Australia", what: { pl: "SMT Solvers as Efficient Tools for Automatic Time Properties Verification of Security Protocols", en: "SMT Solvers as Efficient Tools for Automatic Time Properties Verification of Security Protocols" } },
+    { when: "2019", name: "CISIS 2019", place: "Seville, Spain", what: { pl: "Efficient Verification of Security Protocols Time Properties Using SMT Solvers", en: "Efficient Verification of Security Protocols Time Properties Using SMT Solvers" } },
+    { when: "07.2017", name: "IJCRS 2017", place: "Olsztyn, Poland", what: { pl: "Simple SMT-Based Bounded Model Checking for Timed Interpreted Systems", en: "Simple SMT-Based Bounded Model Checking for Timed Interpreted Systems" } },
+    { when: "06.2017", name: "KES-AMSTA 2017", place: "Vilamoura, Portugal", what: { pl: "Dwa referaty: SAT- versus SMT-based BMC for TWIS and the Existential Fragment of WCTL with Knowledge; Simple Bounded MTLK Model Checking for Timed Interpreted Systems", en: "Two talks: SAT- versus SMT-based BMC for TWIS and the Existential Fragment of WCTL with Knowledge; Simple Bounded MTLK Model Checking for Timed Interpreted Systems" } },
+    { when: "22–26.08.2016", name: "PRIMA 2016", place: "Phuket, Thailand", what: { pl: "Verifying Real-Time Properties of Multi-agent Systems via SMT-Based Bounded Model Checking", en: "Verifying Real-Time Properties of Multi-agent Systems via SMT-Based Bounded Model Checking" } },
+    { when: "06.2016", name: "KES-AMSTA 2016", place: "Tenerife, Spain", what: { pl: "Efficient Model Checking Timed and Weighted Interpreted Systems Using SMT and SAT Solvers", en: "Efficient Model Checking Timed and Weighted Interpreted Systems Using SMT and SAT Solvers" } },
+    { when: "24–25.09.2015", name: "ICCSW 2015", place: "London, UK", what: { pl: "Checking WECTLK Properties of Timed Real-Weighted Interpreted Systems via SMT-based Bounded Model Checking", en: "Checking WECTLK Properties of Timed Real-Weighted Interpreted Systems via SMT-based Bounded Model Checking" } },
+    { when: "7–11.09.2015", name: "EPIA 2015", place: "Coimbra, Portugal", what: { pl: "Checking WECTLK Properties of Timed Real-Weighted Interpreted Systems via SMT-based Bounded Model Checking", en: "Checking WECTLK Properties of Timed Real-Weighted Interpreted Systems via SMT-based Bounded Model Checking" } },
+    { when: "2015", name: "AAMAS 2015", place: "", what: { pl: "sesja plakatowa", en: "poster session" } },
+    { when: "1–6.12.2013", name: "PRIMA 2013", place: "Dunedin, New Zealand", what: { pl: "SAT-based Bounded Model Checking for Weighted Interpreted Systems and Weighted Linear Temporal Logic", en: "SAT-based Bounded Model Checking for Weighted Interpreted Systems and Weighted Linear Temporal Logic" } }
+  ],
+
+  // Programme committees and reviewing. Empty lists hide their parts.
+  committees: [
+    { when: "2027", name: "CAV, International Conference on Computer-Aided Verification", role: { pl: "komitet programowy: 2027", en: "Program Committee: 2027" } },
+    { when: "2026", name: "IDSTA, International Conference on Intelligent Data Science Technologies and Applications", role: { pl: "komitet programowy: 2024, 2026", en: "Program Committee: 2024, 2026" } },
+    { when: "2026", name: "CISIT / ISIT, Conference on Intelligent Systems and Information Technologies", role: { pl: "komitet programowy: 2023, 2024, 2025, 2026", en: "Program Committee: 2023, 2024, 2025, 2026" } },
+    { when: "2026", name: "KR, Principles of Knowledge Representation and Reasoning", role: { pl: "recenzentka dodatkowa: 2026", en: "additional reviewer: 2026" } },
+    { when: "2025", name: "International Conference on Intelligent Digitization of Systems and Services", role: { pl: "komitet programowy: 2025", en: "Program Committee: 2025" } },
+    { when: "2024", name: "AICCSA, ACS/IEEE International Conference on Computer Systems and Applications", role: { pl: "komitet programowy: 2017, 2018, 2019, 2021, 2024", en: "Program Committee: 2017, 2018, 2019, 2021, 2024" } },
+    { when: "2023", name: "DCAI, International Conference on Distributed Computing and Artificial Intelligence", role: { pl: "komitet programowy: 2016, 2017, 2018, 2019, 2023", en: "Program Committee: 2016, 2017, 2018, 2019, 2023" } },
+    { when: "2021", name: "AAAI Conference on Artificial Intelligence (AAAI-21)", role: { pl: "komitet programowy: 2021", en: "Program Committee: 2021" } },
+    { when: "2019", name: "ISE, International Symposium on Information Systems and Engineering", role: { pl: "komitet programowy: 2019", en: "Program Committee: 2019" } },
+    { when: "2017", name: "IJCRS, International Joint Conference on Rough Sets", role: { pl: "komitet programowy: 2017", en: "Program Committee: 2017" } },
+    { when: "2015", name: "ICCSW, Imperial College Computing Student Workshop", role: { pl: "ambasadorka: 2014, 2015", en: "ambassador: 2014, 2015" } }
+  ],
+  reviewing: ["Mathematics (MDPI)", "Journal of Logical and Algebraic Methods in Programming (Elsevier)", "Journal of Imaging (MDPI)"],
+
+  // Popular-science talks.
+  outreach: [
+    { when: "17.03.2023", title: { pl: "„Głupia sztuczna inteligencja” (wykład)", en: "“Stupid artificial intelligence” (lecture)" },
+      where: { pl: "Dzień z Informatyką, Uniwersytet SWPS, Warszawa", en: "Computer Science Day, SWPS University, Warsaw" },
+      url: "https://swps.pl/my-uniwersytet/aktualnosci/wyklady-i-spotkania/33509-dzien-z-informatyka-na-uniwersytecie-swps-w-warszawie-dolacz-do-nas" }
+  ],
+  // Media: interviews, podcasts, popular articles. Empty list = the Media page is hidden.
+  media: [
+    { when: "2026", title: { pl: "AI coraz bardziej „ludzka”. Eksperci o szansach i zagrożeniach rozmów z chatbotami", en: "AI ever more “human”: experts on the promise and risks of talking to chatbots" },
+      where: { pl: "Radio Olsztyn", en: "Radio Olsztyn" }, url: "https://radioolsztyn.pl/ai-coraz-bardziej-ludzka-eksperci-o-szansach-i-zagrozeniach-rozmow-z-chatbotami/01852483" },
+    { when: "2025", title: { pl: "Naukowczyni z UWM testuje ChatGPT", en: "A UWM researcher tests ChatGPT" },
+      where: { pl: "Uniwersytet Warmińsko-Mazurski, serwis Nauka", en: "University of Warmia and Mazury, science news" }, url: "https://uwm.edu.pl/nauka/naukowczyni-z-uwm-testuje-chatgpt" },
+    { when: "06.06.2024", title: { pl: "Dlaczego sztuczna inteligencja popełnia błędy?", en: "Why does artificial intelligence make mistakes?" },
+      where: { pl: "Radio Olsztyn, podcast „Nauka dla wszystkich”", en: "Radio Olsztyn, podcast “Nauka dla wszystkich”" }, url: "https://wmii.uwm.edu.pl/aktualnosci/dlaczego-sztuczna-inteligencja-popelnia-bledy-dr-agnieszka-zbrzezny-podcascie-radia" },
+    { when: "12.12.2022", title: { pl: "AI w okulistyce – jak medycyna może wykorzystać przetwarzanie obrazów?", en: "AI in ophthalmology: how can medicine use image processing?" },
+      where: { pl: "Strefa Technologii Uniwersytetu SWPS, cykl „Technologia a człowiek” (z T. Krzywickim)", en: "SWPS University Technology Zone, “Technology and Humans” series (with T. Krzywicki)" }, url: "https://strefawiedzy.swps.pl/artykuly/ai-w-okulistyce-jak-medycyna-moze-wykorzystac-przetwarzanie-obrazow" },
+    { when: "", title: { pl: "Czy sztuczna inteligencja jest inteligentna?", en: "Is artificial intelligence intelligent?" },
+      where: { pl: "Akademia Ciekawości (UWM), wywiad wideo i podcast", en: "Akademia Ciekawości (UWM), video interview and podcast" }, url: "https://creators.spotify.com/pod/profile/akademiaciekawosci/episodes/Czy-sztuczna-inteligencja-jest-inteligentna---dr-Agnieszka-Zbrzezny-eo1r6v" },
+    { when: "", title: { pl: "Wywiad o sztucznej inteligencji", en: "Interview on artificial intelligence" },
+      where: { pl: "„Wiadomości Uniwersyteckie” (UWM), numer lutowy", en: "“Wiadomości Uniwersyteckie” (UWM), February issue" }, url: "http://wmii.uwm.edu.pl/aktualnosci/naukowcy-wmii-sztucznej-inteligencji-wiadomosciach-uniwersyteckich" }
+  ],
+
+  contact: {
+    address: {
+      pl: ["Uniwersytet SWPS, Katedra Informatyki", "ul. Chodakowska 19/31, 03-815 Warszawa"],
+      en: ["SWPS University, Department of Computer Science", "ul. Chodakowska 19/31, 03-815 Warsaw, Poland"]
+    },
+    note: {
+      pl: "Chętnie rozmawiam o współpracy badawczej i o pracach dyplomowych.",
+      en: "I am glad to talk about research collaboration and thesis projects."
+    }
+  }
+};
+
+/* Interface labels. Change wording here; you rarely need to. */
+const UI = {
+  pl: { home: "Start", about: "O mnie", research: "Badania", publications: "Publikacje", teaching: "Dydaktyka", conferences: "Konferencje", media: "Media", contact: "Kontakt",
+        career: "Doświadczenie zawodowe", internships: "Staże naukowe", education: "Wykształcenie", awards: "Nagrody i wyróżnienia", committees: "Komitety programowe i recenzje dla konferencji", reviewing: "Recenzje dla czasopism", outreach: "Wystąpienia popularyzatorskie", press: "Radio, podcasty, prasa", code: "Kod", areas: "Obszary badań", software: "Narzędzia", grants: "Granty", courses: "Przedmioty i materiały", supervision: "Prace dyplomowe",
+        archived: "Przekreślone przedmioty nie są już prowadzone.",
+        recent: "Konferencje, udział aktywny", venues: "Gdzie publikuję najczęściej", all: "Wszystkie", journal: "Czasopisma", conference: "Konferencje", workshop: "Warsztaty",
+        search: "Szukaj w tytułach, autorach, miejscach", none: "Brak publikacji dla tych kryteriów.",
+        count: (n, a, b) => `${n} pozycji z lat ${a}–${b}. Moje nazwisko jest pogrubione.`, tilePubs: (n, a, b) => `${n} pozycji z lat ${a}–${b}: czasopisma, konferencje i warsztaty.`, updated: "Aktualizacja" },
+  en: { home: "Home", about: "About me", research: "Research", publications: "Publications", teaching: "Teaching", conferences: "Conferences", media: "Media", contact: "Contact",
+        career: "Professional experience", internships: "Research internships", education: "Education", awards: "Awards and distinctions", committees: "Programme committees and conference reviewing", reviewing: "Journal reviewing", outreach: "Popular-science talks", press: "Radio, podcasts, press", code: "Code", areas: "Research areas", software: "Software", grants: "Grants", courses: "Courses and materials", supervision: "Thesis supervision",
+        archived: "Crossed-out courses are no longer taught.",
+        recent: "Conferences, active participation", venues: "Where I publish most", all: "All", journal: "Journals", conference: "Conferences", workshop: "Workshops",
+        search: "Search titles, authors, venues", none: "No publications match these filters.",
+        count: (n, a, b) => `${n} items from ${a}–${b}. My name is in bold.`, tilePubs: (n, a, b) => `${n} items from ${a}–${b}: journals, conferences and workshops.`, updated: "Updated" }
+};
+
+/* ================== Rendering. No need to edit below this line. ================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const C = CONTENT;
+let lang = "";
+try { lang = localStorage.getItem("az-lang") || ""; } catch (e) { lang = ""; }
+if (lang !== "pl" && lang !== "en") lang = (navigator.language || "en").toLowerCase().startsWith("pl") ? "pl" : "en";
+const t = v => (v && typeof v === "object" && !Array.isArray(v)) ? (v[lang] ?? v.en ?? v.pl ?? "") : (v ?? "");
+const L = k => UI[lang][k];
+const state = { type: "all", q: "" };
+const VIEWS = ["home", "about", "research", "publications", "teaching", "conferences", "media", "contact"]
+  .filter(v => v !== "media" || (C.media || []).length || (C.outreach || []).length);
+
+const link = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+const h2 = k => `<h2>${esc(L(k))}</h2>`;
+function boldMe(authors) {
+  let out = esc(authors);
+  [...C.myNames].sort((a, b) => b.length - a.length).forEach(n => { out = out.split(esc(n)).join("\u0001" + esc(n) + "\u0002"); });
+  return out.replace(/\u0001/g, "<b>").replace(/\u0002/g, "</b>");
+}
+
+function currentView() {
+  const h = (location.hash || "").replace("#", "");
+  return VIEWS.includes(h) ? h : "home";
+}
+function show(v) {
+  document.querySelectorAll("[data-view]").forEach(s => { s.hidden = s.dataset.view !== v; });
+  document.querySelectorAll("#nav a").forEach(a => {
+    if (a.getAttribute("href") === "#" + v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+}
+
+function renderStatic() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-ui]").forEach(el => { el.textContent = L(el.dataset.ui); });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  $("site-name").textContent = t(C.nameWithTitle) || C.name;
+  $("nav").innerHTML = VIEWS.map(v => `<a href="#${v}">${esc(L(v))}</a>`).join("");
+  const links = C.links.filter(l => l.url);
+
+  $("h-headline").textContent = t(C.headline);
+  $("h-lead").textContent = t(C.tagline);
+  $("h-sub").textContent = `${t(C.role)} · ${t(C.affiliation)}`;
+  $("h-btns").innerHTML = `<a class="btn" href="#about">${esc(L("about"))}</a><a class="btn ghost" href="#contact">${esc(L("contact"))}</a>`;
+  $("h-quick").innerHTML = links.map(l => link(l.url, l.label)).join("");
+  $("home-view").classList.toggle("no-cover", !C.background);
+  $("cover").innerHTML = C.background ? `<img src="${esc(C.background)}" alt="">` : "";
+  if (C.background) document.documentElement.style.setProperty("--bg-img", `url("${C.background}")`);
+  else document.documentElement.style.removeProperty("--bg-img");
+  const yrs = C.publications.map(p => p.year);
+  const tiles = [
+    ["research", C.research.map(r => t(r.title)).join(" · ")],
+    ["publications", yrs.length ? L("tilePubs")(yrs.length, Math.min(...yrs), Math.max(...yrs)) : ""],
+    ["teaching", C.teaching.courses.filter(c => !c.archived).map(c => t(c.name)).join(" · ")]
+  ];
+  $("tiles").innerHTML = tiles.map(([v, text]) =>
+    `<a class="tile" href="#${v}"><h2>${esc(L(v))}<span aria-hidden="true">→</span></h2><p>${esc(text)}</p></a>`).join("");
+  $("h-portrait").innerHTML = C.photo ? `<img src="${esc(C.photo)}" alt="${esc(C.name)}">` : `<span aria-hidden="true">${esc(C.initials)}</span>`;
+
+  $("about-body").innerHTML =
+    `<div class="prose">${t(C.about).map(p => `<p>${esc(p)}</p>`).join("")}</div>` +
+    ["career", "internships", "education"].map(k => (C[k] || []).length ? `${h2(k)}<ul class="rows">${C[k].map(c =>
+      `<li><span class="k">${esc(c.when || "")}</span><div><div>${esc(t(c.what))}</div><div class="d">${esc(t(c.note))}</div></div></li>`).join("")}</ul>` : "").join("") +
+    ((C.awards || []).length ? `${h2("awards")}<ul class="rows">${C.awards.map(a =>
+      `<li><span class="k">${esc(a.when || "")}</span><div>${a.url ? link(a.url, t(a.text)) : esc(t(a.text))}</div></li>`).join("")}</ul>` : "");
+
+  $("research-intro").innerHTML = `<div class="prose"><p>${esc(t(C.tagline))}</p></div>`;
+  $("fig-cap").textContent = t(C.figureCaption);
+  $("research-body").innerHTML =
+    `${h2("areas")}<div class="areas">${C.research.map(r => `<article class="area"><h3>${esc(t(r.title))}</h3><p>${esc(t(r.text))}</p>
+      <div class="tags">${(r.tags || []).map(x => `<span class="tag">${esc(x)}</span>`).join("")}</div></article>`).join("")}</div>` +
+    (C.software.length ? `${h2("software")}<ul class="bul">${C.software.map(s =>
+      `<li><b>${esc(s.name)}</b>. ${esc(t(s.text))}${(s.links || []).filter(l => l.url).map(l => ` <span class="ex">${link(l.url, l.label)}</span>`).join("")}</li>`).join("")}</ul>` +
+      (C.github && C.github.url ? `<p class="note">${esc(t(C.github.text))} ${link(C.github.url, C.github.url.replace(/^https?:\/\//, ""))}</p>` : "") : "") +
+    (C.grants.length ? `${h2("grants")}<ul class="bul">${C.grants.map(g =>
+      `<li><b>${esc(g.name)}</b>${g.number ? ` ${esc(g.number)}` : ""}${t(g.title) ? `: ${esc(t(g.title))}` : ""}<div class="sm">${esc(t(g.text))}</div></li>`).join("")}</ul>` : "");
+
+  const T = C.teaching;
+  $("teaching-body").innerHTML =
+    `<div class="prose"><p>${esc(t(T.intro))}</p>${(T.links || []).filter(l => l.url).map(l => `<p>${link(l.url, t(l.label))}</p>`).join("")}</div>` +
+    (T.courses.length ? `${h2("courses")}<ul class="bul">${T.courses.map(c => {
+      const label = c.url ? link(c.url, t(c.name)) : esc(t(c.name));
+      const body = `${label}${c.lang ? ` [${esc(c.lang)}]` : ""}`;
+      return `<li>${c.archived ? `<s>${body}</s>` : body}</li>`;
+    }).join("")}</ul>${T.courses.some(c => c.archived) ? `<p class="note">${esc(L("archived"))}</p>` : ""}` : "") +
+    `${h2("supervision")}<div class="prose"><p>${esc(t(T.supervision))}</p></div>`;
+
+  const series = {};
+  C.publications.forEach(p => {
+    const m = p.type === "journal" ? p.venue.split(/,|\s\d/)[0] : (p.venue.match(/^(.+?)\s(?:19|20)\d{2}/) || [])[1];
+    if (m) series[m.trim()] = (series[m.trim()] || 0) + 1;
+  });
+  const top = Object.entries(series).filter(e => e[1] >= 2).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  $("conf-body").innerHTML =
+    (C.events.length ? `${h2("recent")}<ul class="rows">${C.events.map(e =>
+      `<li><span class="k">${esc(e.when)}</span><div><div>${esc(e.name)}${e.place ? ", " + esc(e.place) : ""}</div><div class="d">${esc(t(e.what))}</div></div></li>`).join("")}</ul>` : "") +
+    ((C.committees || []).length ? `${h2("committees")}<ul class="rows">${C.committees.map(c =>
+      `<li><span class="k">${esc(c.when || "")}</span><div><div>${esc(c.name)}</div><div class="d">${esc(t(c.role))}</div></div></li>`).join("")}</ul>` : "") +
+    ((C.reviewing || []).length ? `${h2("reviewing")}<ul class="bul">${C.reviewing.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "") +
+    (top.length ? `${h2("venues")}<div class="venues">${top.map(e => `<span class="venue">${esc(e[0])}<b>×${e[1]}</b></span>`).join("")}</div>` : "");
+
+  const mrows = list => `<ul class="rows">${list.map(m =>
+    `<li><span class="k">${esc(m.when || "")}</span><div><div>${m.url ? link(m.url, t(m.title)) : esc(t(m.title))}</div><div class="d">${esc(t(m.where))}</div></div></li>`).join("")}</ul>`;
+  $("media-body").innerHTML =
+    ((C.outreach || []).length ? h2("outreach") + mrows(C.outreach) : "") +
+    ((C.media || []).length ? h2("press") + mrows(C.media) : "");
+
+  $("contact-body").innerHTML =
+    `<a class="mail" href="mailto:${esc(C.email)}">${esc(C.email)}</a>
+     <div>${t(C.contact.address).map(a => `<div>${esc(a)}</div>`).join("")}</div>
+     <div class="prose"><p>${esc(t(C.contact.note))}</p></div>
+     <div class="linkrow">${links.map(l => link(l.url, l.label)).join("")}</div>`;
+
+  $("foot").innerHTML = `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>` + links.map(l => link(l.url, l.label)).join("") +
+    `<span class="upd">${esc(L("updated"))}: ${esc(C.updated)}</span>`;
+  $("pub-search").placeholder = L("search");
+  $("pub-search").setAttribute("aria-label", L("search"));
+}
+
+function renderPubs() {
+  const pubs = [...C.publications].sort((a, b) => b.year - a.year);
+  const n = k => k === "all" ? pubs.length : pubs.filter(p => p.type === k).length;
+  $("pub-chips").innerHTML = ["all", "journal", "conference", "workshop"].filter(k => n(k)).map(k =>
+    `<button type="button" class="chip" data-type="${k}" aria-pressed="${state.type === k}">${esc(L(k))}<span>${n(k)}</span></button>`).join("");
+  const years = pubs.map(p => p.year);
+  $("pub-count").textContent = pubs.length ? L("count")(pubs.length, Math.min(...years), Math.max(...years)) : "";
+  const q = state.q.trim().toLowerCase();
+  const shown = pubs.filter(p => (state.type === "all" || p.type === state.type) &&
+    (!q || (p.title + " " + p.authors + " " + p.venue + " " + p.year).toLowerCase().includes(q)));
+  const byYear = new Map();
+  shown.forEach(p => { if (!byYear.has(p.year)) byYear.set(p.year, []); byYear.get(p.year).push(p); });
+  $("pub-list").innerHTML = shown.length ? [...byYear].map(([y, list]) =>
+    `<section class="yr"><h2>${y}</h2><ul class="bul">${list.map(p => `<li class="cite">${boldMe(p.authors)}. ${esc(p.title)}. <i>${esc(p.venue)}</i>.${
+      p.url ? " " + link(p.url, /arxiv\.org/.test(p.url) ? "arXiv" : /doi\.org/.test(p.url) ? "DOI" : "link") : ""}${p.points ? ` <span class="pts">(${esc(p.points)})</span>` : ""}</li>`).join("")}</ul></section>`).join("")
+    : `<p class="note">${esc(L("none"))}</p>`;
+}
+
+$("pub-chips").addEventListener("click", e => { const b = e.target.closest("[data-type]"); if (!b) return; state.type = b.dataset.type; renderPubs(); });
+$("pub-search").addEventListener("input", e => { state.q = e.target.value; renderPubs(); });
+document.querySelector(".lang").addEventListener("click", e => {
+  const b = e.target.closest("[data-lang]"); if (!b) return;
+  lang = b.dataset.lang; try { localStorage.setItem("az-lang", lang); } catch (err) {}
+  renderStatic(); renderPubs(); show(currentView());
+});
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const v = a.getAttribute("href").slice(1); if (!VIEWS.includes(v)) return;
+  e.preventDefault();
+  try { if (location.hash !== "#" + v) location.hash = v; } catch (err) {}
+  show(v); window.scrollTo(0, 0);
+});
+window.addEventListener("hashchange", () => show(currentView()));
+renderStatic(); renderPubs(); show(currentView());
+</script>
+</body>
+</html>
