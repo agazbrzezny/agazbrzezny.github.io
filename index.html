@@ -258,7 +258,7 @@ const CONTENT = {
   myNames: ["Agnieszka M. Zbrzezny", "Agnieszka Zbrzezny"],
   photo: "photo.jpg",          // portrait file next to this page ("" = show initials)
   background: "bg.jpg",        // background photo ("" = plain page)
-  updated: "2026-12-15",
+  updated: "2026-12-22",
 
   role: {
     pl: "dr, adiunkt, koordynatorka specjalności Sztuczna inteligencja i uczenie maszynowe",
@@ -367,6 +367,10 @@ const CONTENT = {
       tags: ["robust explanations", "adversarial robustness", "LLM"] }
   ],
   software: [
+    { name: "TAPGuard",
+      text: { pl: "Weryfikator przepływów pracy w systemach wieloagentowych korzystających z narzędzi: wykrywa niebezpieczne harmonogramy i ataki koalicyjne. TAPGuard Studio pozwala interaktywnie analizować takie harmonogramy i naprawy kolejności działań. Artykuł przyjęty na AAMAS 2027.",
+              en: "Verifier for tool-using multi-agent workflows: it finds unsafe schedules and coalitional attacks. TAPGuard Studio adds interactive analysis of unsafe schedules and ordering repairs. Paper accepted at AAMAS 2027." },
+      links: [ { label: "GitHub (TAPGuard Studio)", url: "https://github.com/agazbrzezny/TAPGuard_Studio" } ] },
     { name: "BMC4TimeSec",
       text: { pl: "Narzędzie do weryfikacji czasowych protokołów bezpieczeństwa metodą ograniczonej weryfikacji modelowej opartej na SMT, z modelowaniem wieloagentowym (TIS i TIIS). Pokazane na AAMAS 2026.",
               en: "End-to-end tool for verifying timed security protocols with SMT-based bounded model checking and multi-agent modelling (TIS and TIIS). Demonstrated at AAMAS 2026." },
@@ -387,9 +391,11 @@ const CONTENT = {
   ],
 
   publications: [
+    { year: 2027, type: "conference", title: "TAPGuard: Verifying Unsafe Schedules and Coalitional Attacks in Multi-Agent Workflows", authors: "Agnieszka M. Zbrzezny, Tomasz Krzywicki", venue: "AAMAS 2027 (to appear)", url: "", points: "" },
+    { year: 2027, type: "conference", title: "Split-Step Channel Models for Timed Security Protocols: Verification Precision and Cost at Scale", authors: "Agnieszka M. Zbrzezny", venue: "MASCOTS 2026 (to appear)", url: "", points: "" },
+
     { year: 2026, type: "journal",    title: "From Synchronous to Interleaved: Rethinking Time and Concurrency in Protocol Verification", authors: "Agnieszka M. Zbrzezny", venue: "Logic Journal of the IGPL 34(6), 2026", url: "https://doi.org/10.1093/jigpal/jzag054", points: "" },
     { year: 2026, type: "journal",    title: "From Timed Interpreted Systems to Split-Step Timed Interpreted Systems: Making Delivery Delay Explicit and Deciding Realizability in Security Protocol Verification", authors: "Agnieszka M. Zbrzezny", venue: "IEEE Access 14, 2026", url: "https://doi.org/10.1109/ACCESS.2026.3738640", points: "" },
-    { year: 2026, type: "conference", title: "Split-Step Channel Models for Timed Security Protocols: Verification Precision and Cost at Scale", authors: "Agnieszka M. Zbrzezny", venue: "MASCOTS 2026", url: "", points: "" },
     { year: 2026, type: "conference", title: "BMC4TimeSec: Verification of Timed Security Protocols", authors: "Agnieszka M. Zbrzezny", venue: "AAMAS 2026 (demo)", url: "https://arxiv.org/abs/2602.17590", points: "" },
 
     { year: 2025, type: "journal",    title: "Artificial Intelligence in Dermatology: A Review of Methods, Clinical Applications, and Perspectives", authors: "Agnieszka M. Zbrzezny, Tomasz Krzywicki", venue: "Applied Sciences 15(14), 2025", url: "https://doi.org/10.3390/app15147856", points: "" },
